@@ -1,0 +1,41 @@
+{
+  "starter_name": "replay-lab",
+  "starter_version": "v1",
+  "fixture_name": "replay_lab_v1",
+  "success": true,
+  "counts": {
+    "event_count": 9,
+    "query_result_count": 3,
+    "replay_take_count": 3,
+    "restored_event_count": 9
+  },
+  "key_ids": {
+    "query_result_ids": [
+      "e3",
+      "e6",
+      "e8"
+    ]
+  },
+  "deterministic_flags": {
+    "digest_stable": true,
+    "fixture_loaded": true,
+    "schema_valid": true,
+    "summary_normalized": true
+  },
+  "details": {
+    "after_restore_digest": "31a7b1fdc42da068dbe2649975609e44108574f3a549eea4db7a4920570c3cf4",
+    "before_restore_digest": "31a7b1fdc42da068dbe2649975609e44108574f3a549eea4db7a4920570c3cf4",
+    "equivalent_after_restore": true,
+    "replay_ids": [
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "restore_mismatch_rejected": true
+  },
+  "canonical_digest": "aeb115fdab8d4eadc25952a5cf5d4de21355a680608facdc04e0cf704ed012fc",
+  "notes": [
+    "Snapshot restore preserves visible state.",
+    "Tampered snapshot changes reconstructed state digest."
+  ]
+}

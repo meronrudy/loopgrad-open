@@ -1,0 +1,12 @@
+[package]
+name = "loopgrad-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Foundation OSS core: in-memory temporal hypergraph store, basic query, and SDK API."
+
+[dependencies]
+thiserror.workspace = true

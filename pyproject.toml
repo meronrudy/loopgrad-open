@@ -1,0 +1,41 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "loopgrad"
+version = "0.1.0"
+description = "Foundation OSS temporal hypergraph core with Rust + Python bindings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "loopgrad contributors" }]
+keywords = ["temporal", "event-kernel", "hypergraph", "rust", "python"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[project.urls]
+Homepage = "https://github.com/loopgrad/loopgrad-open"
+Repository = "https://github.com/loopgrad/loopgrad-open"
+Documentation = "https://github.com/loopgrad/loopgrad-open/tree/main/docs"
+Issues = "https://github.com/loopgrad/loopgrad-open/issues"
+
+[tool.maturin]
+manifest-path = "crates/lg-py/Cargo.toml"
+module-name = "loopgrad"
+include = [
+  { path = "LICENSE-APACHE", format = "sdist" },
+  { path = "LICENSE-MIT", format = "sdist" },
+  { path = "CHANGELOG.md", format = "sdist" },
+  { path = "RELEASE.md", format = "sdist" },
+  { path = "docs/**/*", format = "sdist" },
+  { path = "examples/**/*", format = "sdist" },
+  { path = "starters/**/*", format = "sdist" },
+  { path = "scripts/**/*", format = "sdist" }
+]

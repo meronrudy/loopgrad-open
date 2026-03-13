@@ -1,0 +1,20 @@
+[package]
+name = "lg-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Persistence primitives for the Loopgrad event kernel."
+
+[dependencies]
+lg-types = { path = "../lg-types" }
+lg-core = { path = "../lg-core" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bincode.workspace = true
+byteorder.workspace = true
+blake3.workspace = true
+indexmap.workspace = true

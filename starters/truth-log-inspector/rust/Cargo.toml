@@ -1,0 +1,12 @@
+[package]
+name = "starter-truth-log-inspector"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1.0"
+serde_json = "1.0"
+loopgrad-starter-support = { path = "../../common/rust-support" }

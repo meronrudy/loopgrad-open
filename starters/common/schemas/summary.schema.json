@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Loopgrad Starter Summary",
+  "type": "object",
+  "required": [
+    "starter_name",
+    "starter_version",
+    "fixture_name",
+    "success",
+    "counts",
+    "key_ids",
+    "deterministic_flags",
+    "details",
+    "canonical_digest",
+    "notes"
+  ],
+  "properties": {
+    "starter_name": { "type": "string" },
+    "starter_version": { "type": "string" },
+    "fixture_name": { "type": "string" },
+    "success": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "key_ids": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "deterministic_flags": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "details": {
+      "type": "object"
+    },
+    "canonical_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

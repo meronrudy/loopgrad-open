@@ -1,0 +1,48 @@
+{
+  "fixture_name": "truth_log_inspector_v1",
+  "fixture_version": "v1",
+  "schemas": [
+    {
+      "name": "starter_sensor_contact",
+      "cardinality": { "kind": "at_least", "min": 2 },
+      "attrs": [
+        { "name": "surface", "attr_type": "str", "required": true }
+      ]
+    },
+    {
+      "name": "starter_formation_change",
+      "cardinality": { "kind": "at_least", "min": 2 },
+      "attrs": [
+        { "name": "delta", "attr_type": "i64", "required": true }
+      ]
+    },
+    {
+      "name": "starter_near_collision",
+      "cardinality": { "kind": "at_least", "min": 2 },
+      "attrs": [
+        { "name": "distance_m", "attr_type": "f64", "required": true },
+        { "name": "severity", "attr_type": "str", "required": true }
+      ]
+    }
+  ],
+  "events": [
+    { "ts_ns": 1000, "source_id": 7, "source_seq_no": 1, "event_type": "starter_sensor_contact", "vertices": [101, 102], "attrs": { "surface": "wet" } },
+    { "ts_ns": 1005, "source_id": 7, "source_seq_no": 2, "event_type": "starter_sensor_contact", "vertices": [102, 103, 104], "attrs": { "surface": "metal" } },
+    { "ts_ns": 1010, "source_id": 7, "source_seq_no": 3, "event_type": "starter_formation_change", "vertices": [101, 104], "attrs": { "delta": 1 } },
+    { "ts_ns": 1015, "source_id": 7, "source_seq_no": 4, "event_type": "starter_near_collision", "vertices": [103, 105], "attrs": { "distance_m": 0.8, "severity": "warning" } },
+    { "ts_ns": 1020, "source_id": 7, "source_seq_no": 5, "event_type": "starter_sensor_contact", "vertices": [101, 106], "attrs": { "surface": "gravel" } },
+    { "ts_ns": 1025, "source_id": 7, "source_seq_no": 6, "event_type": "starter_formation_change", "vertices": [102, 105, 107], "attrs": { "delta": -1 } },
+    { "ts_ns": 1030, "source_id": 7, "source_seq_no": 7, "event_type": "starter_near_collision", "vertices": [101, 107], "attrs": { "distance_m": 0.6, "severity": "critical" } },
+    { "ts_ns": 1035, "source_id": 7, "source_seq_no": 8, "event_type": "starter_sensor_contact", "vertices": [104, 106], "attrs": { "surface": "wet" } },
+    { "ts_ns": 1040, "source_id": 7, "source_seq_no": 9, "event_type": "starter_near_collision", "vertices": [102, 104], "attrs": { "distance_m": 0.9, "severity": "warning" } }
+  ],
+  "config": {
+    "query": {
+      "start_ns": 1000,
+      "end_ns": 1040,
+      "event_type": "starter_near_collision",
+      "contains": []
+    },
+    "corrupt_wal_truncate_bytes": 7
+  }
+}

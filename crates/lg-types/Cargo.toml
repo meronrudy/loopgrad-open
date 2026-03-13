@@ -1,0 +1,17 @@
+[package]
+name = "lg-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Core primitives for the Loopgrad event kernel."
+
+[dependencies]
+serde.workspace = true
+smallvec.workspace = true
+thiserror.workspace = true
+indexmap.workspace = true
+blake3.workspace = true
+bincode.workspace = true

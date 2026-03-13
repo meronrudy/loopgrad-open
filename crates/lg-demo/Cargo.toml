@@ -1,0 +1,19 @@
+[package]
+name = "lg-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Deterministic demo and parity scenarios for loopgrad."
+
+[dependencies]
+lg-types = { path = "../lg-types" }
+lg-core = { path = "../lg-core" }
+lg-io = { path = "../lg-io" }
+loopgrad-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+sha2.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "loopgrad-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Python bindings for the loopgrad Foundation OSS core."
+
+[lib]
+name = "loopgrad"
+crate-type = ["cdylib"]
+
+[dependencies]
+loopgrad-core = { path = "../core" }
+pyo3.workspace = true

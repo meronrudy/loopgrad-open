@@ -1,0 +1,37 @@
+{
+  "starter_name": "determinism-regression",
+  "starter_version": "v1",
+  "fixture_name": "determinism_regression_v1",
+  "success": true,
+  "counts": {
+    "event_count": 9,
+    "query_result_count": 3,
+    "repeated_runs": 2
+  },
+  "key_ids": {
+    "query_result_ids": [
+      "e3",
+      "e6",
+      "e8"
+    ]
+  },
+  "deterministic_flags": {
+    "digest_stable": true,
+    "fixture_loaded": true,
+    "schema_valid": true,
+    "summary_normalized": true
+  },
+  "details": {
+    "digest_match": true,
+    "drift_detected": true,
+    "drift_digest": "7e4a52b615493081f88efb98abb50c24c7ba5267345299c336e980cba62d13dc",
+    "ordered_id_match": true,
+    "run_a_digest": "31a7b1fdc42da068dbe2649975609e44108574f3a549eea4db7a4920570c3cf4",
+    "run_b_digest": "31a7b1fdc42da068dbe2649975609e44108574f3a549eea4db7a4920570c3cf4"
+  },
+  "canonical_digest": "d8d2a15380a9a18708eb9c340306cc252687dc5934270334ad7fe63f56651e7a",
+  "notes": [
+    "Repeated execution over the same fixture stays bit-for-bit stable.",
+    "A timestamp mutation changes the state digest and is detected."
+  ]
+}

@@ -1,0 +1,21 @@
+[package]
+name = "lg-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Deterministic temporal event kernel core."
+
+[dependencies]
+lg-types = { path = "../lg-types" }
+serde.workspace = true
+thiserror.workspace = true
+smallvec.workspace = true
+parking_lot.workspace = true
+roaring.workspace = true
+indexmap.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

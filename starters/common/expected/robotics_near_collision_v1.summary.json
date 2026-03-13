@@ -1,0 +1,53 @@
+{
+  "starter_name": "robotics-near-collision",
+  "starter_version": "v1",
+  "fixture_name": "robotics_near_collision_v1",
+  "success": true,
+  "counts": {
+    "event_count": 9,
+    "incident_boundary_count": 2,
+    "post_incident_count": 2,
+    "pre_incident_count": 5
+  },
+  "key_ids": {
+    "critical_event_ids": [
+      "e6"
+    ]
+  },
+  "deterministic_flags": {
+    "digest_stable": true,
+    "fixture_loaded": true,
+    "schema_valid": true,
+    "summary_normalized": true
+  },
+  "details": {
+    "implicated_actor_ids": [
+      "v101",
+      "v102",
+      "v105",
+      "v107"
+    ],
+    "incident_boundary_ids": [
+      "e5",
+      "e6"
+    ],
+    "incident_timestamp": 1030,
+    "invalid_event_rejected": true,
+    "post_incident_ids": [
+      "e7",
+      "e8"
+    ],
+    "pre_incident_ids": [
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ]
+  },
+  "canonical_digest": "7b1fb36adf8fc5a71580b133787dbec09f75711453dc92690f759ec4f9e0045f",
+  "notes": [
+    "The incident window shows the causal slice around the near-collision.",
+    "Missing required near-collision attributes are rejected."
+  ]
+}

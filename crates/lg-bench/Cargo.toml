@@ -1,0 +1,54 @@
+[package]
+name = "lg-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Deterministic benchmark scenarios and harnesses for loopgrad OSS core."
+
+[features]
+default = []
+callgrind = []
+
+[lib]
+name = "lg_bench"
+path = "src/lib.rs"
+
+[dependencies]
+lg-types = { path = "../lg-types" }
+lg-core = { path = "../lg-core" }
+lg-io = { path = "../lg-io" }
+loopgrad-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+indexmap.workspace = true
+once_cell.workspace = true
+bincode.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+iai-callgrind.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "criterion_types"
+harness = false
+
+[[bench]]
+name = "criterion_core"
+harness = false
+
+[[bench]]
+name = "criterion_io"
+harness = false
+
+[[bench]]
+name = "criterion_legacy"
+harness = false
+
+[[bench]]
+name = "iai_kernels"
+harness = false

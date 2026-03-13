@@ -1,0 +1,96 @@
+{
+  "edges": [
+    {
+      "relation": "depends_on",
+      "source_labels": ["service:a"],
+      "target_labels": ["service:b"],
+      "valid_from": 100,
+      "valid_to": null,
+      "attributes": {
+        "kind": "runtime"
+      }
+    },
+    {
+      "relation": "depends_on",
+      "source_labels": ["service:a"],
+      "target_labels": ["service:c"],
+      "valid_from": 100,
+      "valid_to": 150,
+      "attributes": {
+        "kind": "runtime"
+      }
+    },
+    {
+      "relation": "depends_on",
+      "source_labels": ["service:c"],
+      "target_labels": ["service:a"],
+      "valid_from": 120,
+      "valid_to": null,
+      "attributes": {
+        "kind": "feedback"
+      }
+    },
+    {
+      "relation": "relates",
+      "source_labels": ["service:b"],
+      "target_labels": ["service:d"],
+      "valid_from": 90,
+      "valid_to": 110,
+      "attributes": {
+        "kind": "aux"
+      }
+    }
+  ],
+  "query": {
+    "relation": "depends_on",
+    "at": 130
+  },
+  "neighbors": {
+    "node_label": "service:a",
+    "at": 130
+  },
+  "invalid_edge": {
+    "relation": "depends_on",
+    "source_labels": ["service:x"],
+    "target_labels": ["service:y"],
+    "valid_from": 50,
+    "valid_to": 40,
+    "attributes": {
+      "kind": "invalid"
+    }
+  },
+  "expected_summaries": {
+    "legacy_temporal_graph_basic": {
+      "demo_name": "legacy_temporal_graph_basic",
+      "counts": {
+        "edge_count": 4,
+        "neighbor_count": 2,
+        "node_count": 4,
+        "query_result_count": 3
+      },
+      "id_lists": {
+        "neighbor_labels": ["service:b", "service:c"],
+        "query_edge_ids": ["h1", "h2", "h3"]
+      },
+      "stats_by_type": {},
+      "flags": {
+        "neighbors_deduplicated": true
+      },
+      "negative_path": null,
+      "canonical_digest": "56a41d5e7697d352405626c2a9ef056b2e9cc49726ad9cbc38158a84e3b730c3"
+    },
+    "legacy_invalid_time_range": {
+      "demo_name": "legacy_invalid_time_range",
+      "counts": {
+        "accepted_edges": 0
+      },
+      "id_lists": {},
+      "stats_by_type": {},
+      "flags": {
+        "invalid_range_rejected": true
+      },
+      "negative_path": "invalid_temporal_range",
+      "canonical_digest": "5184f06dcce2df27cd1a7d3bccffc710535d4481f26284e4dd72cf1304423e18"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema_count": 3,
+  "events": [
+    {
+      "ts_ns": 1000,
+      "source_id": 1,
+      "source_seq_no": 1,
+      "event_type": "collision_warning",
+      "vertices": [101, 102],
+      "attrs": {
+        "distance_m": 1.5
+      }
+    },
+    {
+      "ts_ns": 1005,
+      "source_id": 1,
+      "source_seq_no": 2,
+      "event_type": "swarm_contact",
+      "vertices": [102, 103, 104],
+      "attrs": {}
+    },
+    {
+      "ts_ns": 1010,
+      "source_id": 1,
+      "source_seq_no": 3,
+      "event_type": "formation_change",
+      "vertices": [101, 104],
+      "attrs": {
+        "delta": 1
+      }
+    },
+    {
+      "ts_ns": 1010,
+      "source_id": 1,
+      "source_seq_no": 4,
+      "event_type": "collision_warning",
+      "vertices": [103, 105],
+      "attrs": {
+        "distance_m": 0.8
+      }
+    },
+    {
+      "ts_ns": 1015,
+      "source_id": 1,
+      "source_seq_no": 5,
+      "event_type": "swarm_contact",
+      "vertices": [101, 106],
+      "attrs": {}
+    },
+    {
+      "ts_ns": 1020,
+      "source_id": 1,
+      "source_seq_no": 6,
+      "event_type": "formation_change",
+      "vertices": [102, 105, 107],
+      "attrs": {
+        "delta": -1
+      }
+    },
+    {
+      "ts_ns": 1025,
+      "source_id": 1,
+      "source_seq_no": 7,
+      "event_type": "collision_warning",
+      "vertices": [101, 107],
+      "attrs": {
+        "distance_m": 0.6
+      }
+    },
+    {
+      "ts_ns": 1030,
+      "source_id": 1,
+      "source_seq_no": 8,
+      "event_type": "swarm_contact",
+      "vertices": [104, 106],
+      "attrs": {}
+    },
+    {
+      "ts_ns": 1030,
+      "source_id": 1,
+      "source_seq_no": 9,
+      "event_type": "collision_warning",
+      "vertices": [102, 104],
+      "attrs": {
+        "distance_m": 0.9
+      }
+    }
+  ],
+  "query": {
+    "start_ns": 1000,
+    "end_ns": 1030,
+    "event_type": "collision_warning",
+    "contains": [102]
+  },
+  "replay": {
+    "at": 1010,
+    "take": 3,
+    "boundary": 1020
+  },
+  "invalid_event": {
+    "ts_ns": 1040,
+    "source_id": 1,
+    "source_seq_no": 10,
+    "event_type": "formation_change",
+    "vertices": [101, 102],
+    "attrs": {}
+  },
+  "expected_summaries": {
+    "event_kernel_basic": {
+      "demo_name": "event_kernel_basic",
+      "counts": {
+        "boundary_replay_count": 6,
+        "ingested_events": 9,
+        "query_result_count": 2,
+        "replay_take_count": 3,
+        "schema_count": 3
+      },
+      "id_lists": {
+        "ingested_event_ids": ["e0", "e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+        "query_result_ids": ["e0", "e8"],
+        "replay_at_ids": ["e2", "e3", "e4"],
+        "replay_up_to_boundary_ids": ["e0", "e1", "e2", "e3", "e4", "e5"]
+      },
+      "stats_by_type": {
+        "collision_warning": 4,
+        "formation_change": 2,
+        "swarm_contact": 3
+      },
+      "flags": {
+        "invalid_event_rejected": true
+      },
+      "negative_path": "schema_error",
+      "canonical_digest": "8a18aca27cae6d379387d571e3eac2240053aea939351706506d5bf3f7063cbc"
+    },
+    "replay_cursor_basic": {
+      "demo_name": "replay_cursor_basic",
+      "counts": {
+        "boundary_replay_count": 6,
+        "ingested_events": 9,
+        "replay_take_count": 3
+      },
+      "id_lists": {
+        "replay_at_ids": ["e2", "e3", "e4"],
+        "replay_up_to_boundary_ids": ["e0", "e1", "e2", "e3", "e4", "e5"]
+      },
+      "stats_by_type": {},
+      "flags": {
+        "no_post_t_leakage": true
+      },
+      "negative_path": null,
+      "canonical_digest": "1e020192a01e1ff6bf31f3822f4219209b1a4efdcc55c52596cef8a36de2d358"
+    },
+    "persistence_roundtrip": {
+      "demo_name": "persistence_roundtrip",
+      "counts": {
+        "original_event_count": 9,
+        "restored_event_count": 9,
+        "wal_record_count": 9
+      },
+      "id_lists": {
+        "query_after_ids": ["e0", "e8"],
+        "query_before_ids": ["e0", "e8"]
+      },
+      "stats_by_type": {
+        "collision_warning": 4,
+        "formation_change": 2,
+        "swarm_contact": 3
+      },
+      "flags": {
+        "equivalent": true
+      },
+      "negative_path": null,
+      "canonical_digest": "b8cc553aaa218664870037b785cdd859a427ceea7b710cab22bd828f36cf5573"
+    },
+    "persistence_corrupt_wal": {
+      "demo_name": "persistence_corrupt_wal",
+      "counts": {
+        "written_records": 9
+      },
+      "id_lists": {},
+      "stats_by_type": {},
+      "flags": {
+        "corruption_detected": true
+      },
+      "negative_path": "wal_corruption_detected",
+      "canonical_digest": "b55202ed2eae6e8a1843c2f3d6a2dd391e0f3623e689b2843f574d5ab15e10e2"
+    },
+    "multi_schema_attrs": {
+      "demo_name": "multi_schema_attrs",
+      "counts": {
+        "event_type_count": 3,
+        "ingested_events": 9,
+        "schema_count": 3
+      },
+      "id_lists": {
+        "event_types": ["collision_warning", "formation_change", "swarm_contact"]
+      },
+      "stats_by_type": {
+        "collision_warning": 4,
+        "formation_change": 2,
+        "swarm_contact": 3
+      },
+      "flags": {
+        "attr_type_mismatch_rejected": true
+      },
+      "negative_path": "attr_type_mismatch",
+      "canonical_digest": "0231bd31d3e54d853a1dde64dae8c0f8c73c0a464251a778544f168728c7f138"
+    },
+    "snapshot_only_restore": {
+      "demo_name": "snapshot_only_restore",
+      "counts": {
+        "original_event_count": 9,
+        "restored_event_count": 9
+      },
+      "id_lists": {
+        "query_after_ids": ["e0", "e8"],
+        "query_before_ids": ["e0", "e8"]
+      },
+      "stats_by_type": {},
+      "flags": {
+        "equivalent": true
+      },
+      "negative_path": null,
+      "canonical_digest": "b77e2175495b1fc0db3ca83eb03710a29a4a4ca2761af26e5f65b348772d0bed"
+    }
+  }
+}

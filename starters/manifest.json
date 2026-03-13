@@ -1,0 +1,205 @@
+{
+  "starter_version": "v1",
+  "families": [
+    {
+      "family": "replay-lab",
+      "tier": 1,
+      "invariant": "Persisted and restored state yields the same canonical summary as fresh execution.",
+      "fixture": "starters/common/fixtures/replay_lab_v1.json",
+      "expected_summary": "starters/common/expected/replay_lab_v1.summary.json",
+      "variants": [
+        {
+          "language": "rust",
+          "entry": "starters/replay-lab/rust/Cargo.toml",
+          "smoke_command": [
+            "cargo",
+            "run",
+            "--quiet",
+            "--locked",
+            "--manifest-path",
+            "starters/replay-lab/rust/Cargo.toml",
+            "--",
+            "--fixture",
+            "starters/common/fixtures/replay_lab_v1.json",
+            "--output",
+            "target/starters/replay-lab/rust/summary.json"
+          ],
+          "output": "target/starters/replay-lab/rust/summary.json"
+        },
+        {
+          "language": "python",
+          "entry": "starters/replay-lab/python/run.py",
+          "smoke_command": [
+            "python",
+            "starters/replay-lab/python/run.py",
+            "--fixture",
+            "starters/common/fixtures/replay_lab_v1.json",
+            "--output",
+            "target/starters/replay-lab/python/summary.json"
+          ],
+          "output": "target/starters/replay-lab/python/summary.json"
+        }
+      ]
+    },
+    {
+      "family": "incident-triage",
+      "tier": 2,
+      "invariant": "Temporal boundary inspection around timestamp T is deterministic and stable.",
+      "fixture": "starters/common/fixtures/incident_triage_v1.json",
+      "expected_summary": "starters/common/expected/incident_triage_v1.summary.json",
+      "variants": [
+        {
+          "language": "rust",
+          "entry": "starters/incident-triage/rust/Cargo.toml",
+          "smoke_command": [
+            "cargo",
+            "run",
+            "--quiet",
+            "--locked",
+            "--manifest-path",
+            "starters/incident-triage/rust/Cargo.toml",
+            "--",
+            "--fixture",
+            "starters/common/fixtures/incident_triage_v1.json",
+            "--output",
+            "target/starters/incident-triage/rust/summary.json"
+          ],
+          "output": "target/starters/incident-triage/rust/summary.json"
+        },
+        {
+          "language": "python",
+          "entry": "starters/incident-triage/python/run.py",
+          "smoke_command": [
+            "python",
+            "starters/incident-triage/python/run.py",
+            "--fixture",
+            "starters/common/fixtures/incident_triage_v1.json",
+            "--output",
+            "target/starters/incident-triage/python/summary.json"
+          ],
+          "output": "target/starters/incident-triage/python/summary.json"
+        }
+      ]
+    },
+    {
+      "family": "truth-log-inspector",
+      "tier": 2,
+      "invariant": "Persisted truth artifacts can be inspected and replayed into equivalent visible state.",
+      "fixture": "starters/common/fixtures/truth_log_inspector_v1.json",
+      "expected_summary": "starters/common/expected/truth_log_inspector_v1.summary.json",
+      "variants": [
+        {
+          "language": "rust",
+          "entry": "starters/truth-log-inspector/rust/Cargo.toml",
+          "smoke_command": [
+            "cargo",
+            "run",
+            "--quiet",
+            "--locked",
+            "--manifest-path",
+            "starters/truth-log-inspector/rust/Cargo.toml",
+            "--",
+            "--fixture",
+            "starters/common/fixtures/truth_log_inspector_v1.json",
+            "--output",
+            "target/starters/truth-log-inspector/rust/summary.json"
+          ],
+          "output": "target/starters/truth-log-inspector/rust/summary.json"
+        },
+        {
+          "language": "python",
+          "entry": "starters/truth-log-inspector/python/run.py",
+          "smoke_command": [
+            "python",
+            "starters/truth-log-inspector/python/run.py",
+            "--fixture",
+            "starters/common/fixtures/truth_log_inspector_v1.json",
+            "--output",
+            "target/starters/truth-log-inspector/python/summary.json"
+          ],
+          "output": "target/starters/truth-log-inspector/python/summary.json"
+        }
+      ]
+    },
+    {
+      "family": "determinism-regression",
+      "tier": 1,
+      "invariant": "Repeated execution over identical fixtures yields identical normalized summaries and digest.",
+      "fixture": "starters/common/fixtures/determinism_regression_v1.json",
+      "expected_summary": "starters/common/expected/determinism_regression_v1.summary.json",
+      "variants": [
+        {
+          "language": "rust",
+          "entry": "starters/determinism-regression/rust/Cargo.toml",
+          "smoke_command": [
+            "cargo",
+            "run",
+            "--quiet",
+            "--locked",
+            "--manifest-path",
+            "starters/determinism-regression/rust/Cargo.toml",
+            "--",
+            "--fixture",
+            "starters/common/fixtures/determinism_regression_v1.json",
+            "--output",
+            "target/starters/determinism-regression/rust/summary.json"
+          ],
+          "output": "target/starters/determinism-regression/rust/summary.json"
+        },
+        {
+          "language": "python",
+          "entry": "starters/determinism-regression/python/run.py",
+          "smoke_command": [
+            "python",
+            "starters/determinism-regression/python/run.py",
+            "--fixture",
+            "starters/common/fixtures/determinism_regression_v1.json",
+            "--output",
+            "target/starters/determinism-regression/python/summary.json"
+          ],
+          "output": "target/starters/determinism-regression/python/summary.json"
+        }
+      ]
+    },
+    {
+      "family": "robotics-near-collision",
+      "tier": 1,
+      "invariant": "Replay reveals a meaningful temporal chain around a safety-relevant event.",
+      "fixture": "starters/common/fixtures/robotics_near_collision_v1.json",
+      "expected_summary": "starters/common/expected/robotics_near_collision_v1.summary.json",
+      "variants": [
+        {
+          "language": "rust",
+          "entry": "starters/robotics-near-collision/rust/Cargo.toml",
+          "smoke_command": [
+            "cargo",
+            "run",
+            "--quiet",
+            "--locked",
+            "--manifest-path",
+            "starters/robotics-near-collision/rust/Cargo.toml",
+            "--",
+            "--fixture",
+            "starters/common/fixtures/robotics_near_collision_v1.json",
+            "--output",
+            "target/starters/robotics-near-collision/rust/summary.json"
+          ],
+          "output": "target/starters/robotics-near-collision/rust/summary.json"
+        },
+        {
+          "language": "python",
+          "entry": "starters/robotics-near-collision/python/run.py",
+          "smoke_command": [
+            "python",
+            "starters/robotics-near-collision/python/run.py",
+            "--fixture",
+            "starters/common/fixtures/robotics_near_collision_v1.json",
+            "--output",
+            "target/starters/robotics-near-collision/python/summary.json"
+          ],
+          "output": "target/starters/robotics-near-collision/python/summary.json"
+        }
+      ]
+    }
+  ]
+}

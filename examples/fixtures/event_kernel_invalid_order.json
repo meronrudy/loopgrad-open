@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "ts_ns": 2000,
+      "source_id": 5,
+      "source_seq_no": 1,
+      "event_type": "swarm_contact",
+      "vertices": [201, 202],
+      "attrs": {}
+    },
+    {
+      "ts_ns": 2010,
+      "source_id": 5,
+      "source_seq_no": 2,
+      "event_type": "collision_warning",
+      "vertices": [202, 203],
+      "attrs": {
+        "distance_m": 1.2
+      }
+    },
+    {
+      "ts_ns": 2005,
+      "source_id": 5,
+      "source_seq_no": 3,
+      "event_type": "swarm_contact",
+      "vertices": [202, 204],
+      "attrs": {}
+    }
+  ],
+  "expected_summary": {
+    "demo_name": "event_kernel_ordering_violation",
+    "counts": {
+      "accepted_events": 2,
+      "attempted_events": 3
+    },
+    "id_lists": {
+      "accepted_event_ids": ["e0", "e1"]
+    },
+    "stats_by_type": {
+      "collision_warning": 1,
+      "swarm_contact": 1
+    },
+    "flags": {
+      "violation_rejected": true
+    },
+    "negative_path": "ordering_violation",
+    "canonical_digest": "47ffa1556ee7691c81ba8cc49802b8a8fc75a81e5d03a0c16f09759f373fb9d7"
+  }
+}

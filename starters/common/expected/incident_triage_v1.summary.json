@@ -1,0 +1,48 @@
+{
+  "starter_name": "incident-triage",
+  "starter_version": "v1",
+  "fixture_name": "incident_triage_v1",
+  "success": true,
+  "counts": {
+    "boundary_count": 4,
+    "event_count": 9,
+    "post_window_count": 2,
+    "pre_window_count": 3
+  },
+  "key_ids": {
+    "focus_event_ids": [
+      "e6"
+    ]
+  },
+  "deterministic_flags": {
+    "digest_stable": true,
+    "fixture_loaded": true,
+    "schema_valid": true,
+    "summary_normalized": true
+  },
+  "details": {
+    "boundary_ids": [
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "focus_timestamp": 1030,
+    "invalid_boundary_rejected": true,
+    "post_window_ids": [
+      "e7",
+      "e8"
+    ],
+    "pre_window_ids": [
+      "e0",
+      "e1",
+      "e2"
+    ],
+    "window_end": 1030,
+    "window_start": 1015
+  },
+  "canonical_digest": "990187654a650cd0cff81c30567d21ff420a5026842009ddcdc3bc3e57e2d05c",
+  "notes": [
+    "Boundary semantics are fixed to pre < start, boundary start..end inclusive, post > end."
+  ]
+}
